@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow — Smart Student Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+            </svg>
+          </div>
+          <div>
+            <span class="brand-name">StudyFlow</span>
+            <span class="brand-tagline">Student Planner</span>
+          </div>
+        </div>
+        <button id="close-sidebar-btn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button class="nav-item active" data-page="dashboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="9" rx="1" />
+            <rect x="14" y="3" width="7" height="5" rx="1" />
+            <rect x="14" y="12" width="7" height="9" rx="1" />
+            <rect x="3" y="16" width="7" height="5" rx="1" />
+          </svg>
+          <span>Home Dashboard</span>
+        </button>
+
+        <button class="nav-item" data-page="tasks">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 11l3 3L22 4" />
+            <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+          </svg>
+          <span>Daily Tasks</span>
+          <span id="nav-badge-tasks" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-page="timetable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+          </svg>
+          <span>Timetable</span>
+        </button>
+
+        <button class="nav-item" data-page="assignments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+            <polyline points="14 2 14 8 20 8" />
+            <line x1="16" y1="13" x2="8" y2="13" />
+            <line x1="16" y1="17" x2="8" y2="17" />
+          </svg>
+          <span>Assignments</span>
+          <span id="nav-badge-assignments" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-page="exams">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          <span>Exam Planner</span>
+          <span id="nav-badge-exams" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-page="notes">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 20h9" />
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" />
+          </svg>
+          <span>Study Notes</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="semester-card">
+          <p class="semester-label">Academic Workspace</p>
+          <p class="semester-sub">Saved automatically in your browser</p>
+          <button id="reset-demo-btn" class="btn btn-outline-light btn-sm full-width" type="button">
+            Reset Sample Data
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper">
+      <!-- Top Header -->
+      <header class="top-header">
+        <div class="header-left">
+          <button id="open-sidebar-btn" class="icon-btn mobile-only" aria-label="Open navigation menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div>
+            <h1 id="page-title" class="page-title">Home Dashboard</h1>
+            <p id="page-subtitle" class="page-subtitle">Your daily academic overview at a glance</p>
+          </div>
+        </div>
+
+        <div class="header-right">
+          <div class="date-pill" id="header-date-pill" title="Today's Date">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+              <rect x="3" y="4" width="18" height="18" rx="2" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span id="header-today-date">Today</span>
+          </div>
+          <button id="quick-add-task-btn" class="btn btn-primary" type="button">
+            <span>+ Quick Task</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Pages Container -->
+      <main class="content-area">
+        <!-- ==================== 1. HOME DASHBOARD ==================== -->
+        <section id="page-dashboard" class="page-section active" aria-labelledby="page-title">
+          <div class="welcome-banner">
+            <div class="welcome-text">
+              <span class="welcome-chip">College Success Hub</span>
+              <h2 id="welcome-greeting">Welcome back, Student!</h2>
+              <p id="dashboard-today-full" class="welcome-date"></p>
+              <p class="welcome-desc">Stay ahead of your classes, assignments, and exams with a clear daily plan.</p>
+            </div>
+            <div class="welcome-progress-box">
+              <div class="progress-header">
+                <span>Overall Task Progress</span>
+                <strong id="dashboard-progress-percent">0%</strong>
+              </div>
+              <div class="progress-track">
+                <div id="dashboard-progress-bar" class="progress-fill" style="width: 0%"></div>
+              </div>
+              <p id="dashboard-progress-caption" class="progress-caption">0 of 0 tasks completed</p>
+            </div>
+          </div>
+
+          <!-- Summary Metric Cards -->
+          <div class="stats-grid">
+            <article class="stat-card stat-blue">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M9 11l3 3L22 4" />
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Total Tasks</span>
+                <strong id="stat-total-tasks" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card stat-green">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                  <polyline points="22 4 12 14.01 9 11.01" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Completed Tasks</span>
+                <strong id="stat-completed-tasks" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card stat-purple">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Pending Tasks</span>
+                <strong id="stat-pending-tasks" class="stat-value">0</strong>
+              </div>
+            </article>
+
+            <article class="stat-card stat-amber">
+              <div class="stat-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="3" y="4" width="18" height="18" rx="2" />
+                  <line x1="16" y1="2" x2="16" y2="6" />
+                  <line x1="8" y1="2" x2="8" y2="6" />
+                  <line x1="3" y1="10" x2="21" y2="10" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <span class="stat-label">Upcoming Exams</span>
+                <strong id="stat-upcoming-exams" class="stat-value">0</strong>
+              </div>
+            </article>
+          </div>
+
+          <!-- Dashboard Detail Grid -->
+          <div class="dashboard-grid">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Upcoming Deadlines</h3>
+                  <p class="card-subtitle">Assignments &amp; exams sorted by due date</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="assignments" type="button">View Assignments</button>
+              </div>
+              <div id="dashboard-deadlines-list" class="stack-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Priority Tasks</h3>
+                  <p class="card-subtitle">Check off tasks directly from your dashboard</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="tasks" type="button">Manage Tasks</button>
+              </div>
+              <div id="dashboard-tasks-list" class="stack-list"></div>
+            </section>
+          </div>
+
+          <section class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h3 id="dashboard-today-classes-title">Today's Classes</h3>
+                <p class="card-subtitle">Scheduled sessions from your weekly timetable</p>
+              </div>
+              <button class="btn btn-soft btn-sm" data-goto="timetable" type="button">Full Timetable</button>
+            </div>
+            <div id="dashboard-classes-list" class="today-classes-grid"></div>
+          </section>
+        </section>
+
+        <!-- ==================== 2. DAILY TASK MANAGER ==================== -->
+        <section id="page-tasks" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="task-form-heading">Add New Task</h3>
+                  <p class="card-subtitle">Plan your daily study goals and to-dos</p>
+                </div>
+              </div>
+              <form id="task-form" class="styled-form">
+                <input type="hidden" id="task-edit-id" />
+                <div class="form-group">
+                  <label for="task-title">Task Name *</label>
+                  <input type="text" id="task-title" placeholder="e.g., Revise Chapter 4 Lecture Slides" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="task-desc">Description</label>
+                  <textarea id="task-desc" rows="3" placeholder="Optional details, textbook pages, or goals..."></textarea>
+                </div>
+
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="task-date">Task Date *</label>
+                    <input type="date" id="task-date" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="task-priority">Priority *</label>
+                    <select id="task-priority" required>
+                      <option value="High">High Priority</option>
+                      <option value="Medium" selected>Medium Priority</option>
+                      <option value="Low">Low Priority</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-actions-row">
+                  <button type="submit" id="task-submit-btn" class="btn btn-primary full-width">Add Task</button>
+                  <button type="button" id="task-cancel-btn" class="btn btn-soft hidden">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Your Tasks</h3>
+                  <p id="tasks-count-caption" class="card-subtitle">0 tasks shown</p>
+                </div>
+              </div>
+
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="task-search" placeholder="Search tasks..." aria-label="Search tasks" />
+                </div>
+                <select id="task-filter-status" aria-label="Filter tasks by status">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <select id="task-filter-priority" aria-label="Filter tasks by priority">
+                  <option value="all">All Priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+
+              <div id="tasks-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. WEEKLY TIMETABLE ==================== -->
+        <section id="page-timetable" class="page-section">
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3 id="timetable-form-heading">Add Class to Timetable</h3>
+                <p class="card-subtitle">Organize your weekly college lectures and labs</p>
+              </div>
+            </div>
+            <form id="timetable-form" class="inline-grid-form">
+              <input type="hidden" id="timetable-edit-id" />
+              <div class="form-group">
+                <label for="tt-subject">Subject Name *</label>
+                <input type="text" id="tt-subject" placeholder="e.g., Data Structures" required />
+              </div>
+              <div class="form-group">
+                <label for="tt-day">Day *</label>
+                <select id="tt-day" required>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="tt-start">Start Time *</label>
+                <input type="time" id="tt-start" required />
+              </div>
+              <div class="form-group">
+                <label for="tt-end">End Time *</label>
+                <input type="time" id="tt-end" required />
+              </div>
+              <div class="form-group">
+                <label for="tt-room">Room / Location</label>
+                <input type="text" id="tt-room" placeholder="e.g., Lab 204" />
+              </div>
+              <div class="form-actions-inline">
+                <button type="submit" id="tt-submit-btn" class="btn btn-primary">Add Class</button>
+                <button type="button" id="tt-cancel-btn" class="btn btn-soft hidden">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header wrap-header">
+              <div>
+                <h3>Weekly College Timetable</h3>
+                <p class="card-subtitle">Filter by day or search by subject</p>
+              </div>
+              <div class="filter-bar compact">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="tt-search" placeholder="Search subject or room..." aria-label="Search timetable" />
+                </div>
+                <select id="tt-filter-day" aria-label="Filter timetable by day">
+                  <option value="all">All Days</option>
+                  <option value="Monday">Monday</option>
+                  <option value="Tuesday">Tuesday</option>
+                  <option value="Wednesday">Wednesday</option>
+                  <option value="Thursday">Thursday</option>
+                  <option value="Friday">Friday</option>
+                  <option value="Saturday">Saturday</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="timetable-grid" class="timetable-grid"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ASSIGNMENT TRACKER ==================== -->
+        <section id="page-assignments" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3>Add Assignment</h3>
+                  <p class="card-subtitle">Track coursework and submission deadlines</p>
+                </div>
+              </div>
+              <form id="assignment-form" class="styled-form">
+                <div class="form-group">
+                  <label for="assign-title">Assignment Title *</label>
+                  <input type="text" id="assign-title" placeholder="e.g., Binary Search Tree Lab Report" required />
+                </div>
+                <div class="form-group">
+                  <label for="assign-subject">Subject Name *</label>
+                  <input type="text" id="assign-subject" placeholder="e.g., Computer Science" required />
+                </div>
+                <div class="form-group">
+                  <label for="assign-deadline">Submission Deadline *</label>
+                  <input type="date" id="assign-deadline" required />
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add Assignment</button>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Assignment Tracker</h3>
+                  <p id="assignments-summary-caption" class="card-subtitle">0 pending, 0 completed</p>
+                </div>
+              </div>
+
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="assign-search" placeholder="Search assignments..." aria-label="Search assignments" />
+                </div>
+                <select id="assign-filter-status" aria-label="Filter assignments by status">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <select id="assign-filter-subject" aria-label="Filter assignments by subject">
+                  <option value="all">All Subjects</option>
+                </select>
+              </div>
+
+              <div id="assignments-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. EXAM PLANNER ==================== -->
+        <section id="page-exams" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3>Schedule Exam</h3>
+                  <p class="card-subtitle">Keep track of upcoming midterms, finals &amp; quizzes</p>
+                </div>
+              </div>
+              <form id="exam-form" class="styled-form">
+                <div class="form-group">
+                  <label for="exam-name">Exam Name *</label>
+                  <input type="text" id="exam-name" placeholder="e.g., Midterm Examination" required />
+                </div>
+                <div class="form-group">
+                  <label for="exam-subject">Subject *</label>
+                  <input type="text" id="exam-subject" placeholder="e.g., Linear Algebra" required />
+                </div>
+                <div class="form-group">
+                  <label for="exam-date">Exam Date *</label>
+                  <input type="date" id="exam-date" required />
+                </div>
+                <div class="form-group">
+                  <label for="exam-notes">Syllabus / Room (Optional)</label>
+                  <input type="text" id="exam-notes" placeholder="e.g., Chapters 1-5, Hall B" />
+                </div>
+                <button type="submit" class="btn btn-primary full-width">Add Exam</button>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Upcoming Exams</h3>
+                  <p id="exams-count-caption" class="card-subtitle">0 upcoming exams</p>
+                </div>
+              </div>
+
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="exam-search" placeholder="Search exams or subjects..." aria-label="Search exams" />
+                </div>
+                <select id="exam-filter-time" aria-label="Filter exams by timeframe">
+                  <option value="upcoming">Upcoming Only</option>
+                  <option value="all">All Exams</option>
+                  <option value="past">Past Exams</option>
+                </select>
+              </div>
+
+              <div id="exams-list" class="exam-cards-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. NOTES SECTION ==================== -->
+        <section id="page-notes" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="note-form-heading">Write Study Note</h3>
+                  <p class="card-subtitle">Save key formulas, lecture summaries &amp; reminders</p>
+                </div>
+              </div>
+              <form id="note-form" class="styled-form">
+                <input type="hidden" id="note-edit-id" />
+                <div class="form-group">
+                  <label for="note-title">Note Title *</label>
+                  <input type="text" id="note-title" placeholder="e.g., Big-O Time Complexity Cheat Sheet" required />
+                </div>
+                <div class="form-group">
+                  <label for="note-subject">Subject Tag</label>
+                  <input type="text" id="note-subject" placeholder="e.g., Algorithms" />
+                </div>
+                <div class="form-group">
+                  <label for="note-content">Note Content *</label>
+                  <textarea id="note-content" rows="6" placeholder="Write your study notes here..." required></textarea>
+                </div>
+                <div class="form-actions-row">
+                  <button type="submit" id="note-submit-btn" class="btn btn-primary full-width">Save Note</button>
+                  <button type="button" id="note-cancel-btn" class="btn btn-soft hidden">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Saved Study Notes</h3>
+                  <p id="notes-count-caption" class="card-subtitle">0 notes saved</p>
+                </div>
+              </div>
+
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="note-search" placeholder="Search notes..." aria-label="Search notes" />
+                </div>
+                <select id="note-filter-subject" aria-label="Filter notes by subject">
+                  <option value="all">All Subjects</option>
+                </select>
+              </div>
+
+              <div id="notes-grid" class="notes-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal for Reset Sample Data -->
+  <div id="confirm-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <h3 id="modal-title">Reset Sample Data?</h3>
+      <p>This will restore the default college sample tasks, timetable, assignments, exams, and study notes.</p>
+      <div class="modal-actions">
+        <button id="modal-cancel-btn" class="btn btn-soft" type="button">Cancel</button>
+        <button id="modal-confirm-btn" class="btn btn-primary" type="button">Restore Sample Data</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
