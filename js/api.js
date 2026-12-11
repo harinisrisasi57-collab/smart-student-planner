@@ -3,7 +3,7 @@
    ========================================================== */
 (function () {
   function getApiBase() {
-    return (window.STUDYFLOW_CONFIG && window.STUDYFLOW_CONFIG.API_BASE_URL) || " https://smart-student-planner-1-b585.onrender.com/api";
+    return (window.STUDYFLOW_CONFIG && window.STUDYFLOW_CONFIG.API_BASE_URL) || " https://smart-student-planner-1-b585.onrender.com";
   }
 
   function getServerOrigin() {
