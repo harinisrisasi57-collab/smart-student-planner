@@ -5,7 +5,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>StudyFlow — Smart Student Planner</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
 </head>
 
 <body>
@@ -100,15 +101,77 @@
           </svg>
           <span>Study Notes</span>
         </button>
+
+        <div class="nav-divider"><span>AI &amp; Analytics Tools</span></div>
+
+        <button class="nav-item" data-page="attendance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+            <circle cx="8.5" cy="7" r="4" />
+            <polyline points="17 11 19 13 23 9" />
+          </svg>
+          <span>Attendance</span>
+          <span id="nav-badge-attendance" class="nav-badge">0%</span>
+        </button>
+
+        <button class="nav-item" data-page="ai-assistant">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>AI Assistant</span>
+        </button>
+
+        <button class="nav-item" data-page="analytics">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10" />
+            <line x1="12" y1="20" x2="12" y2="4" />
+            <line x1="6" y1="20" x2="6" y2="14" />
+          </svg>
+          <span>Study Analytics</span>
+        </button>
+
+        <button class="nav-item" data-page="materials">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+          </svg>
+          <span>Study Materials</span>
+        </button>
+
+        <button class="nav-item" data-page="reminders">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+            <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+          </svg>
+          <span>Smart Reminders</span>
+          <span id="nav-badge-reminders" class="nav-badge">0</span>
+        </button>
+
+        <button class="nav-item" data-page="quiz">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+            <line x1="12" y1="17" x2="12.01" y2="17" />
+          </svg>
+          <span>AI Quiz</span>
+        </button>
       </nav>
 
       <div class="sidebar-footer">
         <div class="semester-card">
-          <p class="semester-label">Academic Workspace</p>
-          <p class="semester-sub">Saved automatically in your browser</p>
-          <button id="reset-demo-btn" class="btn btn-outline-light btn-sm full-width" type="button">
-            Reset Sample Data
-          </button>
+          <p class="semester-label" id="auth-sidebar-name">Open Workspace</p>
+          <p class="semester-sub" id="auth-sidebar-email">No login required • Auto-synced</p>
+          <div class="sidebar-footer-actions">
+            <button id="reset-demo-btn" class="btn btn-outline-light btn-sm full-width" type="button">
+              Reset Sample Data
+            </button>
+          </div>
         </div>
       </div>
     </aside>
@@ -132,6 +195,10 @@
         </div>
 
         <div class="header-right">
+          <div id="sync-status-pill" class="date-pill" title="Backend Sync Status">
+            <span id="sync-status-dot" class="status-dot"></span>
+            <span id="sync-status-text">Local Preview</span>
+          </div>
           <div class="date-pill" id="header-date-pill" title="Today's Date">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
               <rect x="3" y="4" width="18" height="18" rx="2" />
@@ -263,6 +330,30 @@
             </div>
             <div id="dashboard-classes-list" class="today-classes-grid"></div>
           </section>
+
+          <div class="dashboard-grid mt-20">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Upcoming Smart Reminders</h3>
+                  <p class="card-subtitle">Deadlines, exam alerts &amp; daily study nudges</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="reminders" type="button">All Reminders</button>
+              </div>
+              <div id="dashboard-reminders-list" class="stack-list"></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Attendance Snapshot</h3>
+                  <p class="card-subtitle">Minimum 75% attendance target across subjects</p>
+                </div>
+                <button class="btn btn-soft btn-sm" data-goto="attendance" type="button">Attendance Tracker</button>
+              </div>
+              <div id="dashboard-attendance-summary" class="stack-list"></div>
+            </section>
+          </div>
         </section>
 
         <!-- ==================== 2. DAILY TASK MANAGER ==================== -->
@@ -595,6 +686,419 @@
             </div>
           </div>
         </section>
+
+        <!-- ==================== 7. ATTENDANCE TRACKER ==================== -->
+        <section id="page-attendance" class="page-section">
+          <div id="attendance-overall-banner" class="alert-banner hidden"></div>
+          <div class="stats-grid mb-20">
+            <article class="stat-card stat-blue">
+              <div class="stat-info">
+                <span class="stat-label">Subjects Tracked</span>
+                <strong id="att-stat-subjects" class="stat-value">0</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-green">
+              <div class="stat-info">
+                <span class="stat-label">Attended Classes</span>
+                <strong id="att-stat-attended" class="stat-value">0</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-purple">
+              <div class="stat-info">
+                <span class="stat-label">Total Working Classes</span>
+                <strong id="att-stat-total" class="stat-value">0</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-amber">
+              <div class="stat-info">
+                <span class="stat-label">Overall Attendance</span>
+                <strong id="att-stat-overall" class="stat-value">0%</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="att-form-heading">Add Subject Attendance</h3>
+                  <p class="card-subtitle">Monitor attendance and stay above 75%</p>
+                </div>
+              </div>
+              <form id="attendance-form" class="styled-form">
+                <input type="hidden" id="att-edit-id" />
+                <div class="form-group">
+                  <label for="att-subject">Subject Name *</label>
+                  <input type="text" id="att-subject" placeholder="e.g., Operating Systems" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="att-total">Total Working Classes *</label>
+                    <input type="number" id="att-total" min="0" value="0" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="att-attended">Attended Classes *</label>
+                    <input type="number" id="att-attended" min="0" value="0" required />
+                  </div>
+                </div>
+                <div class="form-actions-row">
+                  <button type="submit" id="att-submit-btn" class="btn btn-primary full-width">Save Attendance</button>
+                  <button type="button" id="att-cancel-btn" class="btn btn-soft hidden">Cancel</button>
+                </div>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Subject-wise Attendance</h3>
+                  <p id="att-count-caption" class="card-subtitle">0 subjects</p>
+                </div>
+              </div>
+              <div id="attendance-list" class="stack-list"></div>
+              <h4 class="section-mini-heading mt-20">Recent Attendance History</h4>
+              <div id="attendance-history-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. AI STUDY ASSISTANT ==================== -->
+        <section id="page-ai-assistant" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3>Sensei — AI Study Assistant</h3>
+                  <p class="card-subtitle">Education-only tutor powered by Google Gemini &amp; RAG</p>
+                </div>
+              </div>
+              <form id="ai-chat-form" class="styled-form">
+                <div class="form-group">
+                  <label for="ai-mode">Study Mode</label>
+                  <select id="ai-mode">
+                    <option value="qa">Ask Academic Question</option>
+                    <option value="explain">Explain Difficult Concept Simply</option>
+                    <option value="notes">Generate Short Notes</option>
+                    <option value="summarize">Summarize Study Material</option>
+                    <option value="exam_questions">Generate Important Exam Questions</option>
+                    <option value="study_plan">Generate Study Plan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="ai-subject">Subject Context</label>
+                  <input type="text" id="ai-subject" placeholder="e.g., Data Structures, Physics" />
+                </div>
+                <div class="form-group">
+                  <label for="ai-prompt">Educational Question, Topic, or Notes *</label>
+                  <textarea id="ai-prompt" rows="6" placeholder="Ask Sensei any study question or paste notes..." required></textarea>
+                </div>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="ai-use-materials" checked />
+                  <span>Use uploaded PDF study materials (RAG)</span>
+                </label>
+                <button type="submit" id="ai-submit-btn" class="btn btn-primary full-width">Ask Sensei AI</button>
+                <button type="button" id="ai-clear-btn" class="btn btn-danger-soft full-width">Clear Chat History</button>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Sensei Chat History</h3>
+                  <p class="card-subtitle">Education-focused Q&amp;A, RAG answers, summaries, and notes</p>
+                </div>
+              </div>
+              <div id="ai-chat-history" class="ai-chat-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. STUDY ANALYTICS DASHBOARD ==================== -->
+        <section id="page-analytics" class="page-section">
+          <div class="stats-grid mb-20">
+            <article class="stat-card stat-blue">
+              <div class="stat-info">
+                <span class="stat-label">Weekly Study Hours</span>
+                <strong id="ana-weekly-hours" class="stat-value">0h</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-green">
+              <div class="stat-info">
+                <span class="stat-label">Weekly Goal Progress</span>
+                <strong id="ana-goal-percent" class="stat-value">0%</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-purple">
+              <div class="stat-info">
+                <span class="stat-label">Task Completion Rate</span>
+                <strong id="ana-task-rate" class="stat-value">0%</strong>
+              </div>
+            </article>
+            <article class="stat-card stat-amber">
+              <div class="stat-info">
+                <span class="stat-label">Overall Attendance</span>
+                <strong id="ana-att-overall" class="stat-value">0%</strong>
+              </div>
+            </article>
+          </div>
+
+          <div class="card mb-20">
+            <div class="card-header">
+              <div>
+                <h3>Log Daily Study Session</h3>
+                <p class="card-subtitle">Track study hours to update your analytics charts</p>
+              </div>
+            </div>
+            <form id="study-session-form" class="inline-grid-form">
+              <div class="form-group">
+                <label for="session-subject">Subject *</label>
+                <input type="text" id="session-subject" placeholder="e.g., Linear Algebra" required />
+              </div>
+              <div class="form-group">
+                <label for="session-minutes">Duration (minutes) *</label>
+                <input type="number" id="session-minutes" min="1" max="1440" value="60" required />
+              </div>
+              <div class="form-group">
+                <label for="session-date">Date *</label>
+                <input type="date" id="session-date" required />
+              </div>
+              <div class="form-group">
+                <label for="session-notes">Topic / Focus</label>
+                <input type="text" id="session-notes" placeholder="e.g., Eigenvalues practice" />
+              </div>
+              <div class="form-actions-inline">
+                <button type="submit" class="btn btn-primary">Log Session</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Daily Study Hours (Last 7 Days)</h3>
+                  <p class="card-subtitle">Hours logged per day</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-study-hours"></canvas></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Completed vs Pending Tasks</h3>
+                  <p class="card-subtitle">Current task progress breakdown</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-tasks-status"></canvas></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Attendance by Subject (%)</h3>
+                  <p class="card-subtitle">Target threshold: 75%</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-attendance"></canvas></div>
+            </section>
+
+            <section class="card">
+              <div class="card-header">
+                <div>
+                  <h3>Subject-wise Quiz Performance (%)</h3>
+                  <p class="card-subtitle">Average AI quiz score per subject</p>
+                </div>
+              </div>
+              <div class="chart-box"><canvas id="chart-subject-performance"></canvas></div>
+            </section>
+          </div>
+
+          <section class="card mt-20">
+            <div class="card-header">
+              <div>
+                <h3>Recent Study Sessions</h3>
+                <p class="card-subtitle">Your latest logged study blocks</p>
+              </div>
+            </div>
+            <div id="study-sessions-list" class="stack-list"></div>
+          </section>
+        </section>
+
+        <!-- ==================== 10. STUDY MATERIALS MANAGEMENT ==================== -->
+        <section id="page-materials" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3>Upload Study Material (PDF)</h3>
+                  <p class="card-subtitle">Upload PDFs for instant search &amp; Sensei RAG answers</p>
+                </div>
+              </div>
+              <form id="material-form" class="styled-form">
+                <div class="form-group">
+                  <label for="mat-title">Material Title *</label>
+                  <input type="text" id="mat-title" placeholder="e.g., Unit 3 Graph Algorithms Slides" required />
+                </div>
+                <div class="form-group">
+                  <label for="mat-subject">Subject *</label>
+                  <input type="text" id="mat-subject" placeholder="e.g., Data Structures" required />
+                </div>
+                <div class="form-group">
+                  <label for="mat-desc">Description</label>
+                  <textarea id="mat-desc" rows="3" placeholder="Brief summary of contents..."></textarea>
+                </div>
+                <div class="form-group">
+                  <label for="mat-file">PDF File (Max 10 MB) *</label>
+                  <input type="file" id="mat-file" accept="application/pdf,.pdf" required />
+                </div>
+                <button type="submit" id="mat-submit-btn" class="btn btn-primary full-width">Upload PDF</button>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Your Study Materials</h3>
+                  <p id="materials-count-caption" class="card-subtitle">0 PDFs uploaded</p>
+                </div>
+              </div>
+              <div class="filter-bar">
+                <div class="search-box">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8" />
+                    <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                  </svg>
+                  <input type="search" id="mat-search" placeholder="Search materials..." aria-label="Search materials" />
+                </div>
+                <select id="mat-filter-subject" aria-label="Filter materials by subject">
+                  <option value="all">All Subjects</option>
+                </select>
+              </div>
+              <div id="materials-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 11. SMART REMINDER SYSTEM ==================== -->
+        <section id="page-reminders" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3 id="rem-form-heading">Add Smart Reminder</h3>
+                  <p class="card-subtitle">Set deadline, exam, and daily study alerts</p>
+                </div>
+              </div>
+              <form id="reminder-form" class="styled-form">
+                <input type="hidden" id="rem-edit-id" />
+                <div class="form-group">
+                  <label for="rem-title">Reminder Title *</label>
+                  <input type="text" id="rem-title" placeholder="e.g., Revise DBMS Normalization" required />
+                </div>
+                <div class="form-group">
+                  <label for="rem-category">Category *</label>
+                  <select id="rem-category">
+                    <option value="daily_study">Daily Study Reminder</option>
+                    <option value="assignment">Assignment Deadline</option>
+                    <option value="exam">Upcoming Examination</option>
+                    <option value="task">Pending Task</option>
+                    <option value="custom">Custom</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="rem-datetime">Remind Date &amp; Time *</label>
+                  <input type="datetime-local" id="rem-datetime" required />
+                </div>
+                <div class="form-group">
+                  <label for="rem-message">Notes / Details</label>
+                  <textarea id="rem-message" rows="2" placeholder="Optional reminder details..."></textarea>
+                </div>
+                <label class="checkbox-inline">
+                  <input type="checkbox" id="rem-repeat-daily" />
+                  <span>Repeat daily</span>
+                </label>
+                <div class="form-actions-row">
+                  <button type="submit" id="rem-submit-btn" class="btn btn-primary full-width">Save Reminder</button>
+                  <button type="button" id="rem-cancel-btn" class="btn btn-soft hidden">Cancel</button>
+                </div>
+              </form>
+              <div class="mt-20">
+                <button type="button" id="enable-notifications-btn" class="btn btn-soft full-width">
+                  Enable Browser Notifications
+                </button>
+                <p id="notif-permission-status" class="card-subtitle mt-10"></p>
+              </div>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Upcoming &amp; Custom Reminders</h3>
+                  <p class="card-subtitle">Auto-detected deadlines plus your custom alerts</p>
+                </div>
+              </div>
+              <div id="reminders-auto-list" class="stack-list mb-20"></div>
+              <h4 class="section-mini-heading">Your Scheduled Reminders</h4>
+              <div id="reminders-custom-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 12. AI QUIZ GENERATOR ==================== -->
+        <section id="page-quiz" class="page-section">
+          <div class="two-col-layout">
+            <div class="card form-card">
+              <div class="card-header">
+                <div>
+                  <h3>AI Quiz Generator</h3>
+                  <p class="card-subtitle">Generate 4-option MCQs with Gemini AI</p>
+                </div>
+              </div>
+              <form id="quiz-generate-form" class="styled-form">
+                <div class="form-group">
+                  <label for="quiz-subject">Subject *</label>
+                  <input type="text" id="quiz-subject" placeholder="e.g., Operating Systems" required />
+                </div>
+                <div class="form-group">
+                  <label for="quiz-topic">Topic *</label>
+                  <input type="text" id="quiz-topic" placeholder="e.g., Deadlocks and Semaphores" required />
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label for="quiz-count">Questions</label>
+                    <select id="quiz-count">
+                      <option value="3">3 Questions</option>
+                      <option value="5" selected>5 Questions</option>
+                      <option value="10">10 Questions</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="quiz-difficulty">Difficulty</label>
+                    <select id="quiz-difficulty">
+                      <option value="Easy">Easy</option>
+                      <option value="Medium" selected>Medium</option>
+                      <option value="Hard">Hard</option>
+                    </select>
+                  </div>
+                </div>
+                <button type="submit" id="quiz-generate-btn" class="btn btn-primary full-width">Generate MCQ Quiz</button>
+              </form>
+            </div>
+
+            <div class="card list-card">
+              <div class="card-header wrap-header">
+                <div>
+                  <h3>Active Quiz &amp; Quiz History</h3>
+                  <p class="card-subtitle">Submit answers for instant scoring &amp; explanations</p>
+                </div>
+              </div>
+              <div id="quiz-active-container" class="mb-20"></div>
+              <h4 class="section-mini-heading">Saved Quiz History</h4>
+              <div id="quiz-history-list" class="stack-list"></div>
+            </div>
+          </div>
+        </section>
       </main>
     </div>
   </div>
@@ -611,10 +1115,67 @@
     </div>
   </div>
 
+  <!-- Global Loading Indicator -->
+  <div id="global-loader" class="global-loader hidden" aria-live="polite">
+    <div class="spinner"></div>
+    <span id="global-loader-text">Syncing with StudyFlow...</span>
+  </div>
+
   <!-- Toast Notification Container -->
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script src="./app.js"></script>
+  <!-- Floating Sensei Chatbot Widget -->
+  <div id="sensei-widget-popup" class="sensei-popup hidden" role="dialog" aria-label="Sensei Study Planner Chatbot">
+    <div class="sensei-popup-header">
+      <div class="sensei-popup-title-wrap">
+        <span class="sensei-avatar" aria-hidden="true">S</span>
+        <div>
+          <h4 class="sensei-popup-title">Sensei</h4>
+          <p class="sensei-popup-sub">Student Study Planner Assistant</p>
+        </div>
+      </div>
+      <button id="sensei-close-btn" class="sensei-close-btn" type="button" aria-label="Close Sensei chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div id="sensei-messages" class="sensei-messages">
+      <div class="sensei-msg assistant">
+        Hi! I'm <strong>Sensei</strong>, your Student Study Planner assistant. Ask me about your tasks, timetable, assignments, exams, notes, or study plans!
+      </div>
+    </div>
+    <form id="sensei-widget-form" class="sensei-input-form">
+      <input
+        type="text"
+        id="sensei-widget-input"
+        placeholder="Ask Sensei about your study planner..."
+        autocomplete="off"
+        required
+      />
+      <button type="submit" id="sensei-widget-send" class="btn btn-primary btn-sm">Send</button>
+    </form>
+  </div>
+
+  <button
+    id="sensei-fab-btn"
+    class="sensei-fab"
+    type="button"
+    title="Sensei — Study Planner Chatbot"
+    aria-label="Open Sensei Chatbot"
+    aria-expanded="false"
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+    </svg>
+    <span class="sensei-fab-label">Sensei</span>
+  </button>
+
+  <script src="./js/config.js"></script>
+  <script src="./js/api.js"></script>
+  <script src="./js/features.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 
 </html>
